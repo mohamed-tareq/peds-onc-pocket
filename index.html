@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d9488" />
-  <meta name="description" content="PedsOnc Pocket v2 — Offline-first Pediatric Oncology survival guide for incoming residents." />
+  <meta name="description" content="PedsOnc Pocket v3 — Offline-first Pediatric Oncology survival guide for incoming residents." />
   <title>PedsOnc Pocket</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,7 +16,7 @@
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">+</div>
       <div>
-        <div class="brand-title">PedsOnc Pocket <span class="ver-tag">v2</span></div>
+        <div class="brand-title">PedsOnc Pocket <span class="ver-tag">v3</span></div>
         <div class="brand-sub">Day-1 Resident Survival Guide</div>
       </div>
     </div>
@@ -93,18 +93,29 @@
           <span class="pill teal">Lab</span>
         </div>
         <div class="form-grid">
-          <label class="field">
-            <span>Total WBC (×10³/µL or cells/µL)</span>
-            <input id="ancWbc" type="number" step="any" inputmode="decimal" placeholder="e.g. 2.4 or 2400" />
-          </label>
-          <label class="field">
-            <span>% Neutrophils (segs)</span>
-            <input id="ancSegs" type="number" step="any" inputmode="decimal" placeholder="e.g. 30" />
-          </label>
-          <label class="field">
-            <span>% Bands</span>
-            <input id="ancBands" type="number" step="any" inputmode="decimal" placeholder="0" value="0" />
-          </label>
+          <div class="form-grid two" style="margin-bottom:0;">
+            <label class="field">
+              <span>Total WBC</span>
+              <input id="ancWbc" type="number" step="any" inputmode="decimal" placeholder="e.g. 2.4 or 85" />
+            </label>
+            <label class="field">
+              <span>WBC Unit</span>
+              <select id="ancUnit">
+                <option value="k">×10³/µL (e.g. 2.4, 85)</option>
+                <option value="cells">cells/µL (e.g. 2400)</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid two" style="margin-bottom:0;">
+            <label class="field">
+              <span>% Neutrophils (segs)</span>
+              <input id="ancSegs" type="number" step="any" inputmode="decimal" placeholder="e.g. 30" />
+            </label>
+            <label class="field">
+              <span>% Bands</span>
+              <input id="ancBands" type="number" step="any" inputmode="decimal" placeholder="0" value="0" />
+            </label>
+          </div>
         </div>
         <button id="calcAncBtn" class="btn primary full">Calculate ANC</button>
         <div id="ancResult" class="result-box hidden"></div>
@@ -165,8 +176,8 @@
       </div>
 
       <div class="segmented" role="tablist">
-        <button class="seg-btn quiz-seg active" data-quiztab="cards">Flashcards (26)</button>
-        <button class="seg-btn quiz-seg" data-quiztab="mcq">Mini-Quiz (15)</button>
+        <button id="flashTabBtn" class="seg-btn quiz-seg active" data-quiztab="cards">Flashcards</button>
+        <button id="mcqTabBtn" class="seg-btn quiz-seg" data-quiztab="mcq">Mini-Quiz</button>
       </div>
 
       <!-- Flashcards subpanel -->
@@ -302,7 +313,7 @@
           <button id="exportNotesBtn" class="btn secondary full" style="margin-top:8px;">⬇ Download My Cheatsheet</button>
         </div>
         <div id="toolsToast" class="result-box ok hidden"></div>
-        <p class="muted small" style="text-align:center;margin:4px 0 0;">PedsOnc Pocket v2.0 • 100% Offline-First • Zero Tracking</p>
+        <p class="muted small" style="text-align:center;margin:4px 0 0;">PedsOnc Pocket v3.0 • 100% Offline-First • Zero Tracking</p>
       </div>
     </div>
   </div>

@@ -54,10 +54,19 @@
   updateOnlineStatus();
 
   // ---------- Navigation Helpers ----------
+  let currentTab = "sos";
+  const tabScroll = {};
+
   function switchTab(tabName) {
+    if (tabName === currentTab) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    tabScroll[currentTab] = window.scrollY;
+    currentTab = tabName;
     document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: tabScroll[tabName] || 0, behavior: "auto" });
   }
   function switchLearnSubtab(sub) {
     document.querySelectorAll("#tab-learn .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.subtab === sub));
@@ -72,20 +81,38 @@
   document.querySelectorAll("#tab-learn .seg-btn").forEach((btn) => btn.addEventListener("click", () => switchLearnSubtab(btn.dataset.subtab)));
   document.querySelectorAll(".quiz-seg").forEach((btn) => btn.addEventListener("click", () => switchQuizSubtab(btn.dataset.quiztab)));
 
+  // Populate dynamic study counts
+  const flashTabBtn = document.getElementById("flashTabBtn");
+  const mcqTabBtn = document.getElementById("mcqTabBtn");
+  if (flashTabBtn) flashTabBtn.textContent = `Flashcards (${data.flashcards.length})`;
+  if (mcqTabBtn) mcqTabBtn.textContent = `Mini-Quiz (${data.quiz.length})`;
+
   // ---------- Modals ----------
+  function syncModalScrollLock() {
+    const anyOpen = document.querySelector(".modal:not(.hidden)") !== null;
+    document.body.classList.toggle("modal-open", anyOpen);
+  }
   function openModal(id) {
     document.getElementById(id).classList.remove("hidden");
+    syncModalScrollLock();
   }
   function closeModal(id) {
     document.getElementById(id).classList.add("hidden");
+    syncModalScrollLock();
   }
   document.querySelectorAll(".close-modal").forEach((b) => {
     b.addEventListener("click", () => closeModal(b.dataset.close));
   });
   document.querySelectorAll(".modal").forEach((m) => {
     m.addEventListener("click", (e) => {
-      if (e.target === m) m.classList.add("hidden");
+      if (e.target === m) closeModal(m.id);
     });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const openModals = [...document.querySelectorAll(".modal:not(.hidden)")];
+      if (openModals.length) closeModal(openModals[openModals.length - 1].id);
+    }
   });
 
   // ---------- Card Action Bar (Bookmark + Note) ----------
@@ -502,8 +529,14 @@
   });
 
   document.getElementById("refreshAppBtn").addEventListener("click", async () => {
-    showToast("Refreshing offline cache...");
+    if (!navigator.onLine) {
+      showToast("You're offline — keeping your saved copy safe. Try again on Wi-Fi.");
+      return;
+    }
+    showToast("Checking for updates...");
     try {
+      const res = await fetch("./index.html", { cache: "no-store" });
+      if (!res.ok) throw new Error("Network check failed");
       if ("caches" in window) {
         const keys = await caches.keys();
         await Promise.all(keys.map((k) => caches.delete(k)));
@@ -512,9 +545,10 @@
         const regs = await navigator.serviceWorker.getRegistrations();
         await Promise.all(regs.map((r) => r.update()));
       }
+      showToast("Updated! Reloading app...");
       setTimeout(() => location.reload(), 400);
     } catch {
-      location.reload();
+      showToast("Could not reach server — keeping your offline copy safe.");
     }
   });
 
@@ -570,6 +604,7 @@
   // ---------- Calculators ----------
   document.getElementById("calcAncBtn").addEventListener("click", () => {
     const rawWbc = parseFloat(document.getElementById("ancWbc").value);
+    const unit = document.getElementById("ancUnit").value;
     const segs = parseFloat(document.getElementById("ancSegs").value) || 0;
     const bands = parseFloat(document.getElementById("ancBands").value) || 0;
     const out = document.getElementById("ancResult");
@@ -577,10 +612,15 @@
 
     if (isNaN(rawWbc) || rawWbc < 0) {
       out.classList.add("warn");
-      out.innerHTML = "Enter a valid WBC count (e.g. 2.4 for 2.4×10³/µL or 2400).";
+      out.innerHTML = "Enter a valid WBC count and confirm the selected unit (×10³/µL vs cells/µL).";
       return;
     }
-    const wbcCells = rawWbc < 50 ? rawWbc * 1000 : rawWbc;
+    if (segs < 0 || bands < 0 || segs + bands > 100) {
+      out.classList.add("warn");
+      out.innerHTML = "Check % Neutrophils + % Bands — total must be between 0% and 100%.";
+      return;
+    }
+    const wbcCells = unit === "k" ? rawWbc * 1000 : rawWbc;
     const anc = Math.round((wbcCells * (segs + bands)) / 100);
     let label = "Normal (≥1,500/µL)";
     let cls = "ok";
@@ -597,8 +637,11 @@
       label = "Mild Neutropenia (1,000–1,499/µL)";
       cls = "warn";
     }
+    const hyperNote = wbcCells >= 100000
+      ? `<br/><strong style="color:var(--danger);">⚠ Hyperleukocytosis (WBC ${Math.round(wbcCells).toLocaleString()}/µL):</strong> Risk of leukostasis & TLS — hold routine PRBCs!`
+      : "";
     out.classList.add(cls);
-    out.innerHTML = `<strong>ANC = ${anc.toLocaleString()} /µL</strong><br/>${label}`;
+    out.innerHTML = `<strong>ANC = ${anc.toLocaleString()} /µL</strong><br/><span class="muted small">Using WBC = ${Math.round(wbcCells).toLocaleString()} cells/µL (${segs + bands}% total neutrophils)</span><br/>${label}${hyperNote}`;
   });
 
   document.getElementById("calcBsaBtn").addEventListener("click", () => {
@@ -620,6 +663,12 @@
     else maintHr = 60 + (wt - 20) * 1;
     const tls2L = (mosteller * 2000) / 24;
     const tls3L = (mosteller * 3000) / 24;
+    const infantWarn = wt < 10
+      ? `<br/><strong style="color:var(--warn);">⚠ Infant Note (<10 kg):</strong> Many protocols dose chemo by <strong>mg/kg</strong> instead of BSA — verify protocol rules!`
+      : "";
+    const capWarn = mosteller > 2.0
+      ? `<br/><strong style="color:var(--warn);">⚠ BSA >2.0 m²:</strong> Check if your protocol caps BSA (e.g., 2.0 m² or drug-specific max dose).`
+      : "";
 
     out.classList.add("info");
     out.innerHTML = `
@@ -627,7 +676,7 @@
       Haycock BSA: ${haycock.toFixed(2)} m²<br/>
       <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
       Maintenance Fluids (4-2-1): <strong>${maintHr.toFixed(0)} mL/hr</strong><br/>
-      TLS Hyperhydration (2–3 L/m²/d): <strong>${tls2L.toFixed(0)}–${tls3L.toFixed(0)} mL/hr</strong>
+      TLS Hyperhydration (2–3 L/m²/d): <strong>${tls2L.toFixed(0)}–${tls3L.toFixed(0)} mL/hr</strong>${infantWarn}${capWarn}
     `;
   });
 

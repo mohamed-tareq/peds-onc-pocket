@@ -402,6 +402,83 @@ window.PEDSONC_DATA = {
           }
         ]
       }
+    },
+    {
+      id: "extravasation",
+      title: "Chemo Extravasation",
+      badge: "STOP & ASPIRATE",
+      severity: "critical",
+      summary: "Vesicant/irritant chemo leaking outside a vein into skin & soft tissue (classic: doxorubicin, vincristine, dactinomycin, cisplatin). Can cause deep tissue necrosis!",
+      eli5: "Chemo burns through tissue if it escapes the vein. Stop immediately, suck back whatever is still in the IV BEFORE pulling it out, then pick WARM vs COLD based on the drug!",
+      redFlags: [
+        "Sudden burning, stinging, sharp pain, swelling, or redness at IV/Port site",
+        "Loss of blood return or infusion pump suddenly alarming 'high pressure'",
+        "Blanching, induration, or skin blistering (LATE sign — tissue damage already started!)"
+      ],
+      tree: {
+        q: "Which class of chemo leaked out of the vein?",
+        options: [
+          {
+            label: "VINCA ALKALOID (e.g., Vincristine, Vinblastine)",
+            outcome: "WARM COMPRESS + HYALURONIDASE",
+            steps: [
+              "STOP infusion immediately — do NOT flush the line!",
+              "LEAVE cannula in place momentarily and gently aspirate 3–5 mL of blood/residual drug.",
+              "Remove cannula (after aspiration), outline the swollen margin with a pen, take a dated photo (with consent/EMR), and elevate the limb.",
+              "Apply DRY WARM compress (15–20 min q6h × 24–48h) to disperse drug away.",
+              "Notify senior/pharmacy ASAP — subcutaneous hyaluronidase per institutional extravasation kit."
+            ]
+          },
+          {
+            label: "ANTHRACYCLINE (e.g., Doxorubicin) or Dactinomycin / Alkylator",
+            outcome: "COLD COMPRESS + DEXRAZOXANE (Anthracycline)",
+            steps: [
+              "STOP infusion immediately — do NOT flush!",
+              "Gently aspirate residual drug through the cannula BEFORE removing it.",
+              "Mark skin margins, photograph for tracking, elevate the limb.",
+              "Apply DRY COLD compress (15–20 min q6h × 24–48h) to keep drug localized (HOLD cold right before IV dexrazoxane!).",
+              "Call oncology/plastic surgery urgently — IV dexrazoxane within 6 hours for severe anthracycline extravasation per protocol."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "fn-persistent",
+      title: "Persistent Fever in FN (Day 4–5+)",
+      badge: "THINK FUNGAL!",
+      severity: "warning",
+      summary: "Ongoing fever ≥4–5 days despite broad-spectrum IV antibiotics during prolonged severe neutropenia (>7 days, classic: AML, relapsed ALL, HSCT).",
+      eli5: "If a child is STILL spiking fevers on day 5 of strong antibiotics with zero neutrophils, regular bacteria aren't the only suspect anymore — hunt for hidden mold/fungus, abscesses, or catheter bugs!",
+      redFlags: [
+        "New cough, pleuritic chest pain, hemoptysis, or hypoxia (lung mold/Aspergillus!)",
+        "Facial/sinus pain, nasal congestion, or dark palatal/nasal eschar (Mucor emergency!)",
+        "New RLQ belly pain (typhlitis), painful skin nodules, or CVC tunnel tenderness"
+      ],
+      tree: {
+        q: "Is the child clinically worsening, unstable, or showing localized signs (lungs, sinuses, belly, CVC)?",
+        options: [
+          {
+            label: "YES — Worsening / Localized Signs",
+            outcome: "BROADEN + TARGETED IMAGING + ANTIFUNGAL",
+            steps: [
+              "Repeat full head-to-toe exam (mouth, sinuses, lungs, CVC tunnel, perianal, skin) + repeat blood cultures.",
+              "Order high-resolution CT chest (look for halo sign/nodules!) ± CT sinuses/abdomen if symptomatic.",
+              "Send fungal markers: serum galactomannan (± β-D-glucan). Consult ID/oncology.",
+              "Start mold-active antifungal (e.g., liposomal amphotericin B, voriconazole, or micafungin — WATCH vincristine + azole interaction!)."
+            ]
+          },
+          {
+            label: "NO — Stable, Expected Prolonged Neutropenia (>7d)",
+            outcome: "EMPIRIC ANTIFUNGAL EVALUATION",
+            steps: [
+              "Review ALL prior cultures, antibiotic resistance, and viral respiratory panel.",
+              "Consider chest CT + serum galactomannan and starting empiric antifungal therapy (per COG/SIOP/local protocol).",
+              "Don't forget non-infectious causes: drug fever (beta-lactams!), Ara-C syndrome, transfusion reaction, clot, or HLH."
+            ]
+          }
+        ]
+      }
     }
   ],
 
@@ -525,6 +602,26 @@ window.PEDSONC_DATA = {
       keyLabs: "AFP (Yolk sac tumor!), β-hCG (Choriocarcinoma!), LDH (Dysgerminoma/Seminoma!). Always check markers BEFORE surgery to track clearance/relapse.",
       basics: "Includes teratoma (mature/immature — often surgery alone), yolk sac tumor (most common malignant in young kids), dysgerminoma, and choriocarcinoma.",
       phases: "Complete surgical resection ± Platinum-based chemo (PEB/JEB: Cisplatin/Carboplatin, Etoposide, Bleomycin)."
+    },
+    {
+      id: "rms",
+      name: "Rhabdomyosarcoma (RMS)",
+      tag: "#1 Soft Tissue Sarcoma",
+      peakAge: "2–6 yrs & teens",
+      presentation: "Painless enlarging mass anywhere! Classic sites: Head/neck/orbit (proptosis, bloody nose/ear discharge), GU tract (bladder/vagina 'botryoid' grape-like mass, urinary retention!), or extremities.",
+      keyLabs: "Biopsy + MRI primary site + CT chest (lungs!) + PET/bone scan + bilateral bone marrow biopsies (esp. alveolar). Check PAX3/PAX7-FOXO1 fusion!",
+      basics: "Embryonal (young kids, head/neck/GU, better prognosis) vs Alveolar (teens, extremities/trunk, FOXO1 fusion, worse prognosis). Histology looks like immature skeletal muscle cells.",
+      phases: "Risk-adapted multi-agent chemo (VAC: Vincristine, Actinomycin-D, Cyclophosphamide) + local control (surgery and/or radiation)."
+    },
+    {
+      id: "hlh",
+      name: "HLH (Hemophagocytic Lymphohistiocytosis)",
+      tag: "Hyper-Inflammation",
+      peakAge: "Infants (primary) & any age",
+      presentation: "Unrelenting high fever, massive hepatosplenomegaly, rash, lymphadenopathy, neuro symptoms (seizures/irritability), looks like refractory sepsis that WON'T respond to antibiotics!",
+      keyLabs: "HLH-2004 clues (≥5/8): fever, splenomegaly, ≥2 cytopenias, ↑triglycerides OR ↓fibrinogen, hemophagocytosis (marrow/spleen), ↓NK activity, SKY-HIGH ferritin (>500–10,000+ ng/mL!), ↑sIL-2R (CD25).",
+      basics: "Primary/familial (genetic defects in cytotoxic T/NK killing — infants!) vs Secondary (triggered by EBV/infection, malignancy/lymphoma, or autoimmune/MAS). ALWAYS hunt for the trigger!",
+      phases: "Urgent immunosuppression (dexamethasone ± etoposide per HLH-94/2004, or targeted biologics like emapalumab/ruxolitinib) + treat trigger ± HSCT for primary/refractory HLH."
     }
   ],
 
@@ -648,6 +745,16 @@ window.PEDSONC_DATA = {
       toxicities: "Memorize these 5 pairings for Day 1 and boards — seniors LOVE asking these on rounds!",
       monitor: "Always confirm exact timing relative to the chemo infusion (some must be given BEFORE, some strictly 24–42h AFTER!).",
       rescue: "• Methotrexate → Leucovorin (folinic acid)\n• Cyclo/Ifosfamide → Mesna\n• Doxorubicin → Dexrazoxane\n• High-dose Ara-C → Steroid eye drops\n• High Uric Acid (TLS) → Rasburicase (check G6PD!)"
+    },
+    {
+      id: "deadly-pairs",
+      name: "Deadly Drug Pairs (Never Miss!)",
+      class: "Critical Safety Interactions",
+      badge: "RED ALERT",
+      severity: "critical",
+      toxicities: "• Vincristine + INTRATHECAL route → FATAL paralysis\n• 6-MP + Allopurinol → Fatal myelosuppression (unless dose reduced)\n• Vincristine + Strong Azoles (voriconazole / posaconazole / itraconazole) → Severe neurotoxicity, ileus, seizures\n• HD-Methotrexate + TMP-SMX / NSAIDs / PPIs → Delayed clearance & severe renal/marrow toxicity\n• Rasburicase or Dapsone + G6PD deficiency → Severe oxidative hemolysis\n• Routine PRBCs + Hyperleukocytosis (WBC >100k) → Leukostasis/stroke",
+      monitor: "Double-check every new antimicrobial, prophylaxis, or pain med against the active chemo roadmap BEFORE signing.",
+      rescue: "When in doubt, pause and ask oncology pharmacy — especially before prescribing azoles, Bactrim, NSAIDs, or allopurinol."
     }
   ],
 
@@ -724,6 +831,19 @@ window.PEDSONC_DATA = {
         "Inactivated (killed) seasonal flu shot IS safe and recommended for the patient and entire household.",
         "Household siblings can usually get MMR/varicella (rare rash precaution) — avoid oral polio/smallpox; wash hands strictly after rotavirus vaccine diaper changes.",
         "Urgent fever rule for parents: T ≥38.3°C once (or ≥38.0°C × 1h) → come to ER/clinic IMMEDIATELY, do NOT give acetaminophen first to 'watch and wait'!"
+      ]
+    },
+    {
+      id: "markers-lines",
+      title: "Tumor Markers & Central Line Safety",
+      badge: "QUICK REFERENCE",
+      summary: "Two high-yield Day-1 cheat sheets you will check constantly:",
+      points: [
+        "AFP: Hepatoblastoma & Yolk sac tumor (note: newborns naturally have higher AFP!).",
+        "β-hCG: Choriocarcinoma & some germ cell tumors (check pregnancy test in teens before chemo!).",
+        "Urine VMA / HVA: Neuroblastoma (~90% elevated). LDH: Burkitt lymphoma, TLS tumor burden, dysgerminoma.",
+        "Ferritin (very high >500–10,000+): HLH red flag! (Also track iron overload in heavily transfused patients.)",
+        "CVC Rules: NEVER force-flush a blocked line! Always confirm blood return before vesicant chemo (doxorubicin, vincristine, dactinomycin). Broken/cut external line? Clamp immediately toward the patient & call senior."
       ]
     }
   ],
@@ -813,7 +933,14 @@ window.PEDSONC_DATA = {
     { term: "AFP / β-hCG", def: "Tumor markers! AFP: Hepatoblastoma & Yolk sac tumor. β-hCG: Choriocarcinoma & some germ cell tumors." },
     { term: "VMA / HVA", def: "Urine catecholamine breakdown products elevated in ~90% of Neuroblastoma cases." },
     { term: "MIBG Scan", def: "Special nuclear medicine scan used to stage and track Neuroblastoma (taken up by sympathetic nerve cells)." },
-    { term: "PRETEXT", def: "Pre-treatment extent of disease staging system used for pediatric liver tumors (Hepatoblastoma)." }
+    { term: "PRETEXT", def: "Pre-treatment extent of disease staging system used for pediatric liver tumors (Hepatoblastoma)." },
+    { term: "Extravasation", def: "Leakage of IV chemo out of the vein into surrounding tissue. STOP infusion, aspirate drug before pulling cannula, check warm vs cold!" },
+    { term: "Vesicant", def: "A chemo drug (e.g., doxorubicin, vincristine, dactinomycin) that causes severe tissue blistering/necrosis if it leaks outside a vein." },
+    { term: "HLH", def: "Hemophagocytic Lymphohistiocytosis — life-threatening hyper-inflammatory storm (fever, splenomegaly, cytopenias, sky-high ferritin, ↓fibrinogen, ↑triglycerides)." },
+    { term: "Ferritin", def: "Iron-storage protein & acute-phase marker. Levels in the thousands (especially >10,000 ng/mL) are a major red flag for HLH!" },
+    { term: "Galactomannan", def: "Fungal cell wall antigen blood/BAL test used to screen for invasive Aspergillus in persistent febrile neutropenia." },
+    { term: "FOXO1", def: "Key fusion gene marker (PAX3/PAX7-FOXO1) defining high-risk alveolar Rhabdomyosarcoma." },
+    { term: "Botryoid", def: "'Grape-like' polypoid tumor appearance classic for embryonal Rhabdomyosarcoma arising in bladder, vagina, or nasal passages." }
   ],
 
   flashcards: [
@@ -842,7 +969,13 @@ window.PEDSONC_DATA = {
     { cat: "Diseases", q: "What tumor marker is sky-high in Hepatoblastoma & Yolk Sac tumors?", a: "AFP (Alpha-fetoprotein)!" },
     { cat: "Diseases", q: "Classic CD marker + gene mutation in Langerhans Cell Histiocytosis (LCH)?", a: "CD1a+ / Langerin (CD207)+ histiocytes, often with BRAF V600E mutation." },
     { cat: "Supportive", q: "Why must blood products be IRRADIATED for pediatric oncology patients?", a: "To kill donor lymphocytes and prevent fatal Transfusion-Associated Graft-vs-Host Disease (TA-GVHD)." },
-    { cat: "Supportive", q: "Which vaccines are strictly AVOIDED during active chemo?", a: "ALL LIVE vaccines (MMR, Varicella, Rotavirus, oral polio, intranasal flu). Killed flu shot IS safe!" }
+    { cat: "Supportive", q: "Which vaccines are strictly AVOIDED during active chemo?", a: "ALL LIVE vaccines (MMR, Varicella, Rotavirus, oral polio, intranasal flu). Killed flu shot IS safe!" },
+    { cat: "Emergencies", q: "Extravasation: WARM vs COLD compress?", a: "Vincas (vincristine) → WARM compress (+ hyaluronidase). Anthracyclines (doxorubicin) → COLD compress (+ dexrazoxane). Always STOP & aspirate BEFORE pulling the cannula!" },
+    { cat: "Emergencies", q: "Febrile neutropenia STILL febrile on Day 4–5+ — what must you think of?", a: "Invasive fungal infection (mold/Aspergillus, Candida)! Re-examine skin/sinuses/CVC/perianal, get chest CT + galactomannan, and discuss empiric antifungal." },
+    { cat: "Drugs", q: "Why avoid Voriconazole/Posaconazole during Vincristine therapy?", a: "Azoles strongly inhibit CYP3A4 → toxic vincristine buildup → severe neuropathy, paralytic ileus, SIADH, or seizures!" },
+    { cat: "Diseases", q: "Embryonal vs Alveolar Rhabdomyosarcoma (RMS)?", a: "Embryonal: younger kids, head/neck/GU ('botryoid' grape-like!), better prognosis. Alveolar: teens, extremities, FOXO1 fusion, worse prognosis." },
+    { cat: "Diseases", q: "Classic lab clues for HLH (Hemophagocytic Lymphohistiocytosis)?", a: "Prolonged fever + splenomegaly + ≥2 cytopenias + SKY-HIGH ferritin + ↑triglycerides + ↓fibrinogen + ↑sIL-2R." },
+    { cat: "Math", q: "When do pediatric chemo protocols often avoid BSA and use mg/kg instead?", a: "Infants (<10 kg or <1 year old)! Young infants have higher body-water/BSA ratios — always check protocol dosing rules and BSA caps." }
   ],
 
   quiz: [
@@ -970,6 +1103,50 @@ window.PEDSONC_DATA = {
       options: ["Ondansetron", "Allopurinol", "PEG-3350 (MiraLAX)", "Nystatin"],
       ans: 1,
       exp: "Allopurinol inhibits xanthine oxidase, which breaks down 6-MP. Combining them at full dose causes severe, potentially fatal myelosuppression!"
+    },
+    {
+      q: "During a peripheral IV infusion of Vincristine, the child cries with sudden burning and swelling at the IV site. What is the FIRST bedside action?",
+      options: [
+        "Pull the IV cannula straight out immediately",
+        "Flush the IV briskly with normal saline to dilute the drug",
+        "STOP the infusion, leave the cannula in place to aspirate leftover drug, and notify senior (warm compress for vincas!)",
+        "Put an ice pack on it and continue the infusion in 10 minutes"
+      ],
+      ans: 2,
+      exp: "For vesicant extravasation: STOP infusion immediately, leave cannula in to gently aspirate residual drug, mark margins, and call senior! Vincas use WARM compress + hyaluronidase (whereas doxorubicin uses COLD compress + dexrazoxane)."
+    },
+    {
+      q: "A patient with AML remains febrile on Day 5 of broad-spectrum IV antibiotics with ANC <100/µL and negative blood cultures. What major infection class must you evaluate & cover?",
+      options: [
+        "Stop all antibiotics and observe",
+        "Invasive fungal infection (e.g., Aspergillus/Candida) — consider chest CT, galactomannan, and empiric antifungal",
+        "Give a live MMR vaccine to boost immunity",
+        "Switch to oral amoxicillin"
+      ],
+      ans: 1,
+      exp: "Persistent fever ≥4–5 days during prolonged severe neutropenia (>7 days, especially AML/HSCT) triggers invasive fungal workup (HRCT chest, galactomannan/β-D-glucan) and empiric antifungal therapy per center guideline."
+    },
+    {
+      q: "A child with ALL on weekly Vincristine is started on Voriconazole for a lung fungal infection. Why is this a dangerous drug pair?",
+      options: [
+        "Voriconazole causes acute renal stones with vincristine",
+        "Azole antifungals strongly block CYP3A4, causing severe vincristine neurotoxicity, ileus, and seizures",
+        "Vincristine turns voriconazole into heparin",
+        "They cause instant red urine"
+      ],
+      ans: 1,
+      exp: "Strong azoles (voriconazole, posaconazole, itraconazole) inhibit vincristine breakdown and can trigger catastrophic neuropathy, paralytic ileus, SIADH, or seizures! Consider micafungin/amphotericin alternatives per protocol."
+    },
+    {
+      q: "A 14-month-old has 10 days of persistent fever, massive splenomegaly, Hb 7.2, Plt 38k, ANC 400, fibrinogen 95, triglycerides 420, and ferritin 18,000 ng/mL. Top diagnosis to rule out urgently?",
+      options: [
+        "Simple viral URI",
+        "Wilms Tumor",
+        "HLH (Hemophagocytic Lymphohistiocytosis)",
+        "Benign iron deficiency anemia"
+      ],
+      ans: 2,
+      exp: "Persistent fever + splenomegaly + ≥2 cytopenias + low fibrinogen/high triglycerides + SKY-HIGH ferritin screams HLH — a life-threatening hyper-inflammatory emergency!"
     }
   ]
 };
