@@ -1,4 +1,4 @@
-const CACHE_NAME = "pedsonc-pocket-v2";
+const CACHE_NAME = "pedsonc-pocket-v3";
 const ASSETS = [
   "./",
   "./index.html",

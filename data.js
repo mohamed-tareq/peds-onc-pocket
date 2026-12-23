@@ -7,7 +7,7 @@ window.PEDSONC_DATA = {
     {
       id: "fn",
       title: "Febrile Neutropenia (FN)",
-      badge: "TIME-CRITICAL (<60 min)",
+      badge: "<60 MIN",
       severity: "critical",
       summary: "Single temp ≥38.3°C (101°F) OR ≥38.0°C (100.4°F) for ≥1 hour + ANC <500/µL (or expected to fall <500 in 48h).",
       eli5: "Chemo wipes out infection-fighting neutrophils. Without them, a minor bug can become fatal sepsis in hours — fever is often the ONLY warning sign.",
@@ -64,7 +64,7 @@ window.PEDSONC_DATA = {
     {
       id: "tls",
       title: "Tumor Lysis Syndrome (TLS)",
-      badge: "HIGH RISK IN LEUKEMIA/LYMPHOMA",
+      badge: "HIGH RISK TLS",
       severity: "critical",
       summary: "Rapid breakdown of tumor cells releases potassium, phosphate, and uric acid into the blood, causing hyperkalemia, hyperphosphatemia, hypocalcemia, and hyperuricemia.",
       eli5: "When huge numbers of cancer cells burst open (spontaneously or after starting chemo), they spill their guts into the bloodstream and clog the kidneys.",
@@ -294,7 +294,7 @@ window.PEDSONC_DATA = {
     {
       id: "dic",
       title: "DIC (Disseminated Intravascular Coagulation)",
-      badge: "BLEEDING + CLOTTING",
+      badge: "CLOT + BLEED",
       severity: "critical",
       summary: "Runaway clotting uses up platelets and clotting factors, causing simultaneous microvascular clots AND dangerous bleeding (classic: APL/AML-M3, sepsis, neuroblastoma).",
       eli5: "The blood starts making tiny clots everywhere at once until it runs out of bandages (platelets & factors) — then the child starts bleeding from everywhere.",
@@ -331,7 +331,7 @@ window.PEDSONC_DATA = {
     {
       id: "hypercalcemia",
       title: "Hypercalcemia of Malignancy",
-      badge: "CALCIUM >12–14 mg/dL",
+      badge: "Ca >12–14",
       severity: "warning",
       summary: "High serum calcium from bone destruction or PTHrP secretion (classic: ALL, lymphoma, rhabdomyosarcoma, neuroblastoma, renal rhabdoid tumor).",
       eli5: "Too much calcium in the blood slows down the brain, gut, and heart — 'stones, bones, groans, and psychiatric overtones.'",
@@ -409,7 +409,7 @@ window.PEDSONC_DATA = {
     {
       id: "all",
       name: "ALL (Acute Lymphoblastic Leukemia)",
-      tag: "Most Common (~25–30%)",
+      tag: "#1 Leukemia",
       peakAge: "2–5 years",
       presentation: "Fever, pallor, bruising/petechiae, bone pain / limp (often mistaken for arthritis!), hepatosplenomegaly, lymphadenopathy.",
       keyLabs: "CBC: anemia, thrombocytopenia, WBC can be low/normal/HIGH. Peripheral blasts. Confirm with bone marrow biopsy (>25% blasts) + flow cytometry + cytogenetics.",
@@ -419,7 +419,7 @@ window.PEDSONC_DATA = {
     {
       id: "aml",
       name: "AML (Acute Myeloid Leukemia)",
-      tag: "Leukostasis & DIC Risk",
+      tag: "DIC & Sludging",
       peakAge: "Infants & adolescents",
       presentation: "Similar marrow failure symptoms (pallor, bruising, fever). More likely to have gum hypertrophy, chloromas (solid blast masses), DIC, and leukostasis.",
       keyLabs: "Bone marrow ≥20% myeloid blasts (Auer rods classic on smear!). Check DIC panel early. Note: APL (M3) is a t(15;17) bleeding emergency treated with ATRA!",
@@ -429,7 +429,7 @@ window.PEDSONC_DATA = {
     {
       id: "neuroblastoma",
       name: "Neuroblastoma",
-      tag: "Most Common Extracranial Solid Tumor",
+      tag: "#1 Extracranial Solid",
       peakAge: "<5 years (median ~18 mo)",
       presentation: "Firm, irregular abdominal mass that CROSSES the midline. Classic signs: 'raccoon eyes' (periorbital ecchymoses), Horner syndrome, opsoclonus-myoclonus ('dancing eyes/feet'), cord compression.",
       keyLabs: "Elevated urine catecholamines (VMA & HVA). CT/MRI + MIBG scan + bilateral bone marrow aspirate/biopsy.",
@@ -439,7 +439,7 @@ window.PEDSONC_DATA = {
     {
       id: "wilms",
       name: "Wilms Tumor (Nephroblastoma)",
-      tag: "COG vs SIOP Classic!",
+      tag: "COG vs SIOP",
       peakAge: "2–5 years",
       presentation: "Painless, smooth, unilateral abdominal mass found by parents during bath/dressing. Does NOT usually cross midline. Possible hypertension or hematuria. AVOID aggressive palpation (risk of rupture!).",
       keyLabs: "Abdominal ultrasound with Doppler (check IVC/renal vein thrombus!), CT chest/abdomen. Check for syndromes (WAGR, Beckwith-Wiedemann, Denys-Drash).",
@@ -459,7 +459,7 @@ window.PEDSONC_DATA = {
     {
       id: "brain",
       name: "Pediatric Brain Tumors",
-      tag: "Most Common Solid Tumor Overall",
+      tag: "#1 Solid Tumor",
       peakAge: "All ages (peak 5–10 yrs)",
       presentation: "Increased ICP: morning headaches, vomiting (often relieves headache), papilledema, macrocephaly in infants. Posterior fossa: ataxia, dysmetria. Brainstem: cranial nerve palsies.",
       keyLabs: "MRI brain (+ spine MRI for tumors that seed CSF like medulloblastoma!). Lumbar puncture only AFTER mass effect/herniation is ruled out.",
@@ -469,7 +469,7 @@ window.PEDSONC_DATA = {
     {
       id: "osteosarcoma",
       name: "Osteosarcoma",
-      tag: "Most Common Bone Tumor",
+      tag: "#1 Bone Tumor",
       peakAge: "10–19 years (growth spurt!)",
       presentation: "Localized bone pain (worse at night, mistaken for 'growing pains' or sports injury) + firm swelling near the METAPHYSIS of long bones (distal femur, proximal tibia, proximal humerus).",
       keyLabs: "Plain X-ray: 'sunburst' pattern & Codman triangle! MRI of entire bone (skip lesions!), CT chest (lung mets #1!). ↑ALP/LDH may be seen.",
@@ -489,7 +489,7 @@ window.PEDSONC_DATA = {
     {
       id: "retinoblastoma",
       name: "Retinoblastoma",
-      tag: "Leukocoria (White Pupil)",
+      tag: "White Pupil",
       peakAge: "<3–5 years",
       presentation: "Leukocoria ('white eye reflex' in flash photos!), strabismus, painful red eye, decreased vision. Bilateral = almost always germline RB1 mutation (increased risk of future sarcomas!).",
       keyLabs: "Exam under anesthesia (EUA) + ocular ultrasound + MRI orbits/brain (NEVER biopsy the eye — risks spreading tumor!).",
@@ -553,7 +553,7 @@ window.PEDSONC_DATA = {
       id: "doxorubicin",
       name: "Doxorubicin (Adriamycin)",
       class: "Anthracycline (Topoisomerase II)",
-      badge: "CARDIOTOXIC & RED URINE",
+      badge: "CARDIOTOXIC",
       severity: "warning",
       toxicities: "Dose-dependent CARDIOMYOPATHY (lifetime cumulative limit!), severe mucositis, myelosuppression, vesicant extravasation, 'radiation recall'. Benign RED/ORANGE urine!",
       monitor: "Baseline & serial echocardiograms (EF/FS), cumulative lifetime mg/m² dose, central line blood return before infusion!",
@@ -583,7 +583,7 @@ window.PEDSONC_DATA = {
       id: "asparaginase",
       name: "Pegaspargase / L-Asparaginase",
       class: "Enzyme (Depletes Asparagine)",
-      badge: "CLOTS, PANCREAS, ALLERGY",
+      badge: "CLOTS & PANCREAS",
       severity: "critical",
       toxicities: "Anaphylaxis/hypersensitivity (even 'silent inactivation'!), THROMBOSIS (CVST/DVT!), PANCREATITIS (abdominal pain → check lipase!), hyperglycemia, liver dysfunction, ↓fibrinogen.",
       monitor: "Watch closely during infusion (epi at bedside!), glucose, LFTs, amylase/lipase if belly pain, headache → rule out CVST! Fibrinogen/coags.",
@@ -593,7 +593,7 @@ window.PEDSONC_DATA = {
       id: "cytarabine",
       name: "Cytarabine (Ara-C)",
       class: "Antimetabolite (Pyrimidine Analog)",
-      badge: "HIGH-DOSE: EYES & CEREBELLUM",
+      badge: "EYES & CEREBELLUM",
       severity: "warning",
       toxicities: "Profound myelosuppression, fever/flu-like syndrome ('Ara-C syndrome'), rash. HIGH-DOSE Ara-C: CEREBELLAR toxicity (ataxia/nystagmus) + chemical CONJUNCTIVITIS!",
       monitor: "Perform cerebellar exam (finger-to-nose, gait, speech!) BEFORE EVERY high-dose Ara-C dose! Watch eyes for redness/pain.",
@@ -603,7 +603,7 @@ window.PEDSONC_DATA = {
       id: "etoposide",
       name: "Etoposide (VP-16)",
       class: "Topoisomerase II Inhibitor",
-      badge: "HYPOTENSION & SECONDARY AML",
+      badge: "INFUSION & 2° AML",
       severity: "warning",
       toxicities: "Myelosuppression, mucositis, alopecia, acute hypotension/allergic reaction if infused too fast, and late risk of secondary AML (11q23 / KMT2A).",
       monitor: "BP and signs of flushing/wheezing during infusion (never infuse faster than 30–60 min!).",
@@ -613,7 +613,7 @@ window.PEDSONC_DATA = {
       id: "dactinomycin",
       name: "Dactinomycin (Actinomycin-D)",
       class: "Antitumor Antibiotic",
-      badge: "SOS / VOD LIVER RISK",
+      badge: "VOD / LIVER",
       severity: "warning",
       toxicities: "Myelosuppression, severe mucositis, vesicant, radiation recall, and Sinusoidal Obstruction Syndrome / VOD (hepatomegaly, RUQ pain, weight gain, ↑bilirubin, ↓platelets!).",
       monitor: "Daily weight, abdominal girth, RUQ tenderness, bilirubin, platelet refractoriness. Extra caution in young infants & post-radiation.",
@@ -623,7 +623,7 @@ window.PEDSONC_DATA = {
       id: "sixmp",
       name: "6-Mercaptopurine (6-MP)",
       class: "Oral Antimetabolite (ALL Maintenance)",
-      badge: "NO ALLOPURINOL / CHECK TPMT",
+      badge: "NO ALLOPURINOL",
       severity: "warning",
       toxicities: "Myelosuppression, hepatotoxicity (↑ALT/AST), mild mucositis. Severe myelosuppression if patient has TPMT or NUDT15 deficiency!",
       monitor: "CBC/ANC & LFTs regularly during maintenance. Confirm dose reductions if patient takes ALLOPURINOL (blocks breakdown → fatal toxicity!).",
@@ -633,7 +633,7 @@ window.PEDSONC_DATA = {
       id: "steroids",
       name: "Dexamethasone / Prednisone",
       class: "Corticosteroids (ALL & Brain Edema)",
-      badge: "INFECTION MASKING & MOOD",
+      badge: "MASKS INFECTION",
       severity: "warning",
       toxicities: "Hyperglycemia, hypertension, dramatic mood swings/rage/insomnia, HUGE appetite, avascular necrosis (AVN — teens/hip pain!), gastritis, masks fever/infection, tumor lysis!",
       monitor: "Blood pressure, blood glucose, GI protection (H2 blocker/PPI if symptomatic), hip/knee pain (AVN screen), behavior support for parents.",
@@ -643,7 +643,7 @@ window.PEDSONC_DATA = {
       id: "rescues",
       name: "Quick Rescue Meds Cheat Sheet",
       class: "Antidotes & Cytoprotectants",
-      badge: "HIGH-YIELD EXAM TABLE",
+      badge: "KEY PAIRINGS",
       severity: "ok",
       toxicities: "Memorize these 5 pairings for Day 1 and boards — seniors LOVE asking these on rounds!",
       monitor: "Always confirm exact timing relative to the chemo infusion (some must be given BEFORE, some strictly 24–42h AFTER!).",
@@ -655,7 +655,7 @@ window.PEDSONC_DATA = {
     {
       id: "transfusions",
       title: "Blood Transfusion Thresholds & Products",
-      badge: "IRRADIATED & LEUKOREDUCED",
+      badge: "IRRADIATED",
       summary: "General pediatric oncology thresholds (always check patient-specific orders and active bleeding!):",
       points: [
         "PRBCs: Typically Hb <7 g/dL (stable), or <8–9 g/dL if symptomatic, active chemo/radiation, or respiratory/cardiac illness. Dose: 10–15 mL/kg (slower if severe chronic anemia!).",
@@ -680,7 +680,7 @@ window.PEDSONC_DATA = {
     {
       id: "mucositis",
       title: "Mucositis & GI Care",
-      badge: "ORAL PAIN + SEPSIS DOOR",
+      badge: "ORAL CARE",
       summary: "Painful breakdown of mouth/gut lining lets oral bacteria (e.g., Strep viridans!) enter the bloodstream.",
       points: [
         "Gentle oral hygiene: soft toothbrush, alcohol-free saline/bicarb rinses q4–6h.",
@@ -705,7 +705,7 @@ window.PEDSONC_DATA = {
     {
       id: "prophylaxis",
       title: "Standard Prophylaxis",
-      badge: "PREVENT BEFORE IT HITS",
+      badge: "PROPHYLAXIS",
       summary: "Routine protective meds you will see on almost every oncology chart:",
       points: [
         "PJP (Pneumocystis) Prophylaxis: TMP-SMX (Bactrim) typically 2–3 days/week (e.g., weekends). HOLD during high-dose methotrexate! Alternatives: pentamidine, dapsone (check G6PD!), or atovaquone.",
