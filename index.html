@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="description" content="PedsOnc Pocket — Offline-first, mobile-first Pediatric Oncology survival guide for incoming residents." />
+  <title>PedsOnc Pocket</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">+</div>
+      <div>
+        <div class="brand-title">PedsOnc Pocket</div>
+        <div class="brand-sub">Day-1 Resident Survival Guide</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="offlineBadge" class="offline-badge hidden">Offline</span>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle light or dark mode" title="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="disclaimer">
+      <strong>Educational guide only:</strong> Mixed international overview (COG / SIOP). Always verify dosing, cutoffs, and orders with your attending and local institutional protocols.
+    </div>
+
+    <!-- TAB 1: EMERGENCIES -->
+    <section id="tab-sos" class="tab-panel active">
+      <div class="section-head">
+        <h1>Oncologic Emergencies</h1>
+        <p>Tap an emergency for plain-English context, red flags, and a step-by-step action tree.</p>
+      </div>
+      <div id="emergencyList" class="card-stack"></div>
+    </section>
+
+    <!-- TAB 2: LEARN (DISEASES + GLOSSARY) -->
+    <section id="tab-learn" class="tab-panel">
+      <div class="section-head">
+        <h1>Core Knowledge</h1>
+        <p>High-yield pediatric cancers and Day-1 terminology in plain English.</p>
+      </div>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" data-subtab="diseases">Diseases</button>
+        <button class="seg-btn" data-subtab="glossary">Glossary & Acronyms</button>
+      </div>
+
+      <div id="subtab-diseases" class="subtab-panel active">
+        <div id="diseaseList" class="card-stack"></div>
+      </div>
+
+      <div id="subtab-glossary" class="subtab-panel">
+        <input id="glossarySearch" type="search" class="search-input" placeholder="Search ANC, BSA, COG, SIOP, TLS, Rasburicase..." />
+        <div id="glossaryList" class="card-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALCULATORS -->
+    <section id="tab-calc" class="tab-panel">
+      <div class="section-head">
+        <h1>Bedside Calculators</h1>
+        <p>Fast, offline math for rounds and night float. Double-check all chemo orders.</p>
+      </div>
+
+      <!-- ANC Calculator -->
+      <article class="card">
+        <div class="card-header">
+          <h2>ANC (Absolute Neutrophil Count)</h2>
+          <span class="pill teal">Lab</span>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Total WBC (×10³/µL or cells/µL)</span>
+            <input id="ancWbc" type="number" step="any" inputmode="decimal" placeholder="e.g. 2.4 or 2400" />
+          </label>
+          <label class="field">
+            <span>% Neutrophils (segs)</span>
+            <input id="ancSegs" type="number" step="any" inputmode="decimal" placeholder="e.g. 30" />
+          </label>
+          <label class="field">
+            <span>% Bands</span>
+            <input id="ancBands" type="number" step="any" inputmode="decimal" placeholder="0" value="0" />
+          </label>
+        </div>
+        <button id="calcAncBtn" class="btn primary full">Calculate ANC</button>
+        <div id="ancResult" class="result-box hidden"></div>
+      </article>
+
+      <!-- BSA Calculator -->
+      <article class="card">
+        <div class="card-header">
+          <h2>BSA (Body Surface Area)</h2>
+          <span class="pill teal">Dosing</span>
+        </div>
+        <div class="form-grid two">
+          <label class="field">
+            <span>Weight (kg)</span>
+            <input id="bsaWeight" type="number" step="any" inputmode="decimal" placeholder="e.g. 20" />
+          </label>
+          <label class="field">
+            <span>Height (cm)</span>
+            <input id="bsaHeight" type="number" step="any" inputmode="decimal" placeholder="e.g. 110" />
+          </label>
+        </div>
+        <button id="calcBsaBtn" class="btn primary full">Calculate BSA & Fluids</button>
+        <div id="bsaResult" class="result-box hidden"></div>
+      </article>
+
+      <!-- Quick TLS Risk Check -->
+      <article class="card">
+        <div class="card-header">
+          <h2>Quick TLS Risk Check</h2>
+          <span class="pill warn">Screening</span>
+        </div>
+        <p class="muted small">Check any high-risk features present:</p>
+        <div class="check-group" id="tlsChecks">
+          <label class="check-row"><input type="checkbox" value="high" /><span>Burkitt lymphoma or B-ALL (mature)</span></label>
+          <label class="check-row"><input type="checkbox" value="high" /><span>WBC ≥100,000/µL (ALL/AML)</span></label>
+          <label class="check-row"><input type="checkbox" value="high" /><span>Baseline elevated uric acid, K+, Phos, or AKI</span></label>
+          <label class="check-row"><input type="checkbox" value="int" /><span>WBC 25k–100k/µL or LDH &gt;2× ULN</span></label>
+          <label class="check-row"><input type="checkbox" value="int" /><span>Bulky mediastinal or abdominal mass</span></label>
+        </div>
+        <div id="tlsRiskResult" class="result-box info">Select features above to see simplified TLS risk guidance.</div>
+      </article>
+    </section>
+
+    <!-- TAB 4: CHECKLISTS -->
+    <section id="tab-lists" class="tab-panel">
+      <div class="section-head">
+        <h1>Rounding Checklists</h1>
+        <p>Progress saves automatically on your device so you can check items off on rounds.</p>
+      </div>
+      <div id="checklistContainer" class="card-stack"></div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-head">
+        <h1>Quick Flashcards</h1>
+        <p>Build your Day-1 foundation in 2-minute sessions. Tap the card to reveal the answer.</p>
+      </div>
+
+      <div class="flash-meta">
+        <span id="flashCounter">Card 1 of 10</span>
+        <span id="flashMastered" class="pill teal">0 mastered</span>
+      </div>
+
+      <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <span class="flash-label">QUESTION</span>
+            <p id="flashQ"></p>
+            <span class="flash-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flashcard-back">
+            <span class="flash-label">ANSWER</span>
+            <p id="flashA"></p>
+            <span class="flash-hint">Tap to see question ↻</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-controls">
+        <button id="flashPrev" class="btn secondary">← Prev</button>
+        <button id="flashGotIt" class="btn primary">Mark Mastered</button>
+        <button id="flashNext" class="btn secondary">Next →</button>
+      </div>
+      <div class="flash-actions-row">
+        <button id="flashShuffle" class="btn ghost small">Shuffle Deck</button>
+        <button id="flashReset" class="btn ghost small">Reset Progress</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-tab="sos">
+      <span class="nav-icon">🚨</span>
+      <span class="nav-label">SOS</span>
+    </button>
+    <button class="nav-btn" data-tab="learn">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Learn</span>
+    </button>
+    <button class="nav-btn" data-tab="calc">
+      <span class="nav-icon">🧮</span>
+      <span class="nav-label">Calc</span>
+    </button>
+    <button class="nav-btn" data-tab="lists">
+      <span class="nav-icon">✅</span>
+      <span class="nav-label">Lists</span>
+    </button>
+    <button class="nav-btn" data-tab="quiz">
+      <span class="nav-icon">⚡</span>
+      <span class="nav-label">Quiz</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
