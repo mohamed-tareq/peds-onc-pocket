@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d9488" />
-  <meta name="description" content="PedsOnc Pocket — Offline-first, mobile-first Pediatric Oncology survival guide for incoming residents." />
+  <meta name="description" content="PedsOnc Pocket v2 — Offline-first Pediatric Oncology survival guide for incoming residents." />
   <title>PedsOnc Pocket</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -16,12 +16,18 @@
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">+</div>
       <div>
-        <div class="brand-title">PedsOnc Pocket</div>
+        <div class="brand-title">PedsOnc Pocket <span class="ver-tag">v2</span></div>
         <div class="brand-sub">Day-1 Resident Survival Guide</div>
       </div>
     </div>
     <div class="topbar-actions">
       <span id="offlineBadge" class="offline-badge hidden">Offline</span>
+      <button id="openSearchBtn" class="icon-btn" aria-label="Search everything" title="Search">🔍</button>
+      <button id="openSavedBtn" class="icon-btn rel-btn" aria-label="Bookmarked cards" title="Saved / Night Float">
+        <span>★</span>
+        <span id="savedCount" class="count-dot hidden">0</span>
+      </button>
+      <button id="openToolsBtn" class="icon-btn" aria-label="App tools, share and updates" title="Share & Updates">↻</button>
       <button id="themeToggle" class="icon-btn" aria-label="Toggle light or dark mode" title="Toggle theme">
         <span id="themeIcon">☀️</span>
       </button>
@@ -36,29 +42,39 @@
     <!-- TAB 1: EMERGENCIES -->
     <section id="tab-sos" class="tab-panel active">
       <div class="section-head">
-        <h1>Oncologic Emergencies</h1>
-        <p>Tap an emergency for plain-English context, red flags, and a step-by-step action tree.</p>
+        <h1>Oncologic Emergencies <span class="muted small-count" id="emCount"></span></h1>
+        <p>Tap an emergency for plain-English context, red flags, and a step-by-step action tree. Star your night-float favorites.</p>
       </div>
       <div id="emergencyList" class="card-stack"></div>
     </section>
 
-    <!-- TAB 2: LEARN (DISEASES + GLOSSARY) -->
+    <!-- TAB 2: LEARN (DISEASES + DRUGS + SUPPORT + GLOSSARY) -->
     <section id="tab-learn" class="tab-panel">
       <div class="section-head">
         <h1>Core Knowledge</h1>
-        <p>High-yield pediatric cancers and Day-1 terminology in plain English.</p>
+        <p>Diseases, chemo drug cards, supportive care, and terminology in plain English.</p>
       </div>
-      <div class="segmented" role="tablist">
+      <div class="segmented-scroll" role="tablist">
         <button class="seg-btn active" data-subtab="diseases">Diseases</button>
-        <button class="seg-btn" data-subtab="glossary">Glossary & Acronyms</button>
+        <button class="seg-btn" data-subtab="drugs">Chemo Drugs</button>
+        <button class="seg-btn" data-subtab="support">Supportive</button>
+        <button class="seg-btn" data-subtab="glossary">Glossary</button>
       </div>
 
       <div id="subtab-diseases" class="subtab-panel active">
         <div id="diseaseList" class="card-stack"></div>
       </div>
 
+      <div id="subtab-drugs" class="subtab-panel">
+        <div id="drugList" class="card-stack"></div>
+      </div>
+
+      <div id="subtab-support" class="subtab-panel">
+        <div id="supportList" class="card-stack"></div>
+      </div>
+
       <div id="subtab-glossary" class="subtab-panel">
-        <input id="glossarySearch" type="search" class="search-input" placeholder="Search ANC, BSA, COG, SIOP, TLS, Rasburicase..." />
+        <input id="glossarySearch" type="search" class="search-input" placeholder="Search ANC, BSA, Mesna, VOD, Typhlitis, AFP..." />
         <div id="glossaryList" class="card-stack"></div>
       </div>
     </section>
@@ -141,44 +157,155 @@
       <div id="checklistContainer" class="card-stack"></div>
     </section>
 
-    <!-- TAB 5: FLASHCARDS -->
+    <!-- TAB 5: QUIZ (FLASHCARDS + MCQ MINI-QUIZ) -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-head">
-        <h1>Quick Flashcards</h1>
-        <p>Build your Day-1 foundation in 2-minute sessions. Tap the card to reveal the answer.</p>
+        <h1>Study & Quick Quiz</h1>
+        <p>Build your Day-1 foundation in 2-minute sessions during downtime.</p>
       </div>
 
-      <div class="flash-meta">
-        <span id="flashCounter">Card 1 of 10</span>
-        <span id="flashMastered" class="pill teal">0 mastered</span>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn quiz-seg active" data-quiztab="cards">Flashcards (26)</button>
+        <button class="seg-btn quiz-seg" data-quiztab="mcq">Mini-Quiz (15)</button>
       </div>
 
-      <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
-        <div class="flashcard-inner">
-          <div class="flashcard-front">
-            <span class="flash-label">QUESTION</span>
-            <p id="flashQ"></p>
-            <span class="flash-hint">Tap to flip ↻</span>
+      <!-- Flashcards subpanel -->
+      <div id="quiztab-cards" class="quiztab-panel active">
+        <div class="flash-meta">
+          <span id="flashCounter">Card 1 of 26</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span id="flashCat" class="pill warn">Emergencies</span>
+            <span id="flashMastered" class="pill teal">0 mastered</span>
           </div>
-          <div class="flashcard-back">
-            <span class="flash-label">ANSWER</span>
-            <p id="flashA"></p>
-            <span class="flash-hint">Tap to see question ↻</span>
+        </div>
+
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <span class="flash-label">QUESTION</span>
+              <p id="flashQ"></p>
+              <span class="flash-hint">Tap to flip ↻</span>
+            </div>
+            <div class="flashcard-back">
+              <span class="flash-label">ANSWER</span>
+              <p id="flashA"></p>
+              <span class="flash-hint">Tap to see question ↻</span>
+            </div>
           </div>
+        </div>
+
+        <div class="flash-controls">
+          <button id="flashPrev" class="btn secondary">← Prev</button>
+          <button id="flashGotIt" class="btn primary">Mark Mastered</button>
+          <button id="flashNext" class="btn secondary">Next →</button>
+        </div>
+        <div class="flash-actions-row">
+          <button id="flashFilterBtn" class="btn ghost small">Show Unmastered Only</button>
+          <button id="flashShuffle" class="btn ghost small">Shuffle</button>
+          <button id="flashReset" class="btn ghost small">Reset</button>
         </div>
       </div>
 
-      <div class="flash-controls">
-        <button id="flashPrev" class="btn secondary">← Prev</button>
-        <button id="flashGotIt" class="btn primary">Mark Mastered</button>
-        <button id="flashNext" class="btn secondary">Next →</button>
-      </div>
-      <div class="flash-actions-row">
-        <button id="flashShuffle" class="btn ghost small">Shuffle Deck</button>
-        <button id="flashReset" class="btn ghost small">Reset Progress</button>
+      <!-- MCQ Mini-Quiz subpanel -->
+      <div id="quiztab-mcq" class="quiztab-panel">
+        <div class="flash-meta">
+          <span id="mcqProgress">Question 1 of 15</span>
+          <span id="mcqScoreBadge" class="pill teal">Score: 0/0</span>
+        </div>
+        <article class="card" id="mcqCard">
+          <p id="mcqQuestion" class="mcq-q"></p>
+          <div id="mcqOptions" class="mcq-opts"></div>
+          <div id="mcqFeedback" class="result-box hidden"></div>
+          <div id="mcqNextWrap" class="hidden" style="margin-top:12px;">
+            <button id="mcqNextBtn" class="btn primary full">Next Question →</button>
+          </div>
+        </article>
+        <div id="mcqSummary" class="card hidden" style="text-align:center;">
+          <h2 id="mcqSummaryTitle" style="margin-bottom:6px;"></h2>
+          <p id="mcqSummaryText" class="muted small"></p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+            <button id="mcqRetryMissed" class="btn secondary hidden">Retry Missed</button>
+            <button id="mcqRestartBtn" class="btn primary">Restart Quiz</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="searchModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Search PedsOnc Pocket">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>Global Search</h2>
+        <button class="icon-btn close-modal" data-close="searchModal">✕</button>
+      </div>
+      <input id="globalSearchInput" type="search" class="search-input" placeholder="Search anything: FN, vincristine, Wilms, mesna, typhlitis..." autofocus />
+      <div id="globalSearchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- SAVED / NIGHT FLOAT BOOKMARKS MODAL -->
+  <div id="savedModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Saved bookmarks and notes">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>★ Saved & Notes</h2>
+        <button class="icon-btn close-modal" data-close="savedModal">✕</button>
+      </div>
+      <p class="muted small">Quick night-float access to starred cards and any topic with a personal hospital note.</p>
+      <div id="savedList" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- PERSONAL NOTE MODAL -->
+  <div id="noteModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Personal note">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Personal Note</h2>
+        <button class="icon-btn close-modal" data-close="noteModal">✕</button>
+      </div>
+      <p class="muted small">Saved privately on your phone — great for your hospital's exact antibiotic choices, pager numbers, or attending pearls. <strong>Do not store patient identifiers (PHI)!</strong></p>
+      <textarea id="noteTextarea" class="note-textarea" rows="6" placeholder="e.g. Our ward uses cefepime first-line for FN. Attending pearl: check Mg with cisplatin..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button id="deleteNoteBtn" class="btn secondary">Delete</button>
+        <button id="saveNoteBtn" class="btn primary" style="flex:1;">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS / SHARE / UPDATE MODAL -->
+  <div id="toolsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Share and offline updates">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>App Tools & Share</h2>
+        <button class="icon-btn close-modal" data-close="toolsModal">✕</button>
+      </div>
+      <div class="card-stack">
+        <div class="tool-item">
+          <div>
+            <strong>Check for Updates / Refresh App</strong>
+            <div class="muted small">Clears old offline cache and pulls the latest version from GitHub Pages.</div>
+          </div>
+          <button id="refreshAppBtn" class="btn primary full" style="margin-top:8px;">↻ Refresh Offline App</button>
+        </div>
+        <div class="tool-item">
+          <div>
+            <strong>Share with Co-Residents</strong>
+            <div class="muted small">Send the app link to colleagues so they can install it on their phones too.</div>
+          </div>
+          <button id="shareLinkBtn" class="btn secondary full" style="margin-top:8px;">🔗 Share / Copy App Link</button>
+        </div>
+        <div class="tool-item">
+          <div>
+            <strong>Export My Cheatsheet</strong>
+            <div class="muted small">Downloads your bookmarked cards & personal notes as a clean readable `.txt/.md` file.</div>
+          </div>
+          <button id="exportNotesBtn" class="btn secondary full" style="margin-top:8px;">⬇ Download My Cheatsheet</button>
+        </div>
+        <div id="toolsToast" class="result-box ok hidden"></div>
+        <p class="muted small" style="text-align:center;margin:4px 0 0;">PedsOnc Pocket v2.0 • 100% Offline-First • Zero Tracking</p>
+      </div>
+    </div>
+  </div>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <button class="nav-btn active" data-tab="sos">

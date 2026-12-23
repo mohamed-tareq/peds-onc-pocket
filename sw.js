@@ -1,4 +1,4 @@
-const CACHE_NAME = "pedsonc-pocket-v1";
+const CACHE_NAME = "pedsonc-pocket-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,13 +27,20 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-first with offline cache fallback so mobile users automatically receive updates when online
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return (
-        cached ||
-        fetch(event.request).catch(() => caches.match("./index.html"))
-      );
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+      )
   );
 });
